@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chamador de Pacientes | Clínica de APS</title>
+<style>
+:root{--navy:#12304a;--blue:#1679b8;--teal:#159a91;--bg:#f3f7fa;--ink:#193247;--muted:#64788a;--line:#dce6ed}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(110deg,#12304a,#176e9d);color:white;padding:22px clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(20px,3vw,28px);margin:0}header p{margin:5px 0 0;color:#d9edf8;font-size:14px}
+.wrap{max-width:1100px;margin:24px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,.tab{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.tab{background:white;color:var(--navy);border:1px solid var(--line)}.tab.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px #16334b0b}
+.patient{max-width:620px;margin:24px auto;text-align:center}.symbol{width:66px;height:66px;border-radius:20px;background:#e6f4fb;color:var(--blue);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+h2{margin:8px 0 8px;font-size:24px}p.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+input,select{width:100%;padding:15px;border:1px solid #bdccd7;border-radius:11px;font-size:17px;outline-color:var(--blue);background:white;color:var(--ink)}
+.field{text-align:left;margin:14px 0}.field label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}
+.primary{background:var(--blue);color:white;width:100%;margin-top:12px;padding:15px}.secondary{background:#eaf2f7;color:var(--navy)}.success{background:#e8f7f1;color:#176d50;border:1px solid #bfe7d6;padding:16px;border-radius:12px;margin-top:16px}
+.error{color:#a33;background:#fff0ef;padding:12px;border-radius:10px;margin-top:12px}.hint{font-size:12px;color:var(--muted);margin-top:14px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.toolbar button{width:auto;margin:0}.status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800;background:#e7f5ed;color:#24744d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metric{background:#f5f9fc;border-radius:12px;padding:16px}.metric strong{display:block;font-size:27px;color:var(--navy)}.metric span{font-size:12px;color:var(--muted)}
+.queue{margin-top:18px}.queue-head,.patient-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line)}.queue-head{font-size:12px;color:var(--muted);font-weight:800}.patient-row strong{display:block}.patient-row small{color:var(--muted)}.pill{font-size:11px;font-weight:800;border-radius:20px;padding:6px 9px;background:#fff4db;color:#8b5a00}.call{background:var(--teal);color:white;padding:10px 13px}.empty{padding:26px;text-align:center;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f0dfb4;color:#71531a;padding:13px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.queue-head{display:none}.patient-row{grid-template-columns:1fr auto}.patient-row>div:nth-child(2),.patient-row>div:nth-child(3){font-size:12px}.patient-row button{grid-column:2;grid-row:1/3}}
+</style></head>
+<body>
+<header><div><h1>Chamador de Pacientes</h1><p>Clínica de APS · Identificação e chamada para atendimento</p></div><span class="status">PROTÓTIPO DEMONSTRATIVO</span></header>
+<main class="wrap">
+<nav class="tabs"><button class="tab active" data-tab="patient">Terminal do paciente</button><button class="tab" data-tab="professional">Painel do profissional</button></nav>
+<section id="patient" class="panel active"><div class="card patient"><div class="symbol">✓</div><h2>Confirme sua chegada</h2><p class="sub">Informe seu CPF ou matrícula e selecione o profissional com quem tem consulta agendada.</p>
+<form id="checkin">
+<div class="field"><label for="identifier">CPF ou matrícula do beneficiário</label><input id="identifier" autocomplete="off" inputmode="numeric" maxlength="14" placeholder="Digite seu CPF ou matrícula" required></div>
+<div class="field"><label for="patientProfessional">Profissional do atendimento</label><select id="patientProfessional" required><option value="">Selecione o profissional</option><option>Carla Luiza Bandeira — Médica</option><option>Carlos Eduardo Medeiros — Médico</option><option>Pollyana Sandrelle Ramos — Psicóloga</option><option>Amanda Campos — Fisioterapeuta</option><option>Susan Capelo — Enfermeira</option><option>Mayara de Alencar — Nutricionista</option></select></div>
+<button class="primary">Confirmar chegada</button></form>
+<div id="patientResult" aria-live="polite"></div><p class="hint">Selecione exatamente o profissional indicado no seu agendamento. Se precisar de ajuda, procure a recepção.</p></div></section>
+<section id="professional" class="panel"><div class="card"><h2>Painel de atendimento</h2><p class="sub">Solicitações de chegada destinadas ao profissional selecionado. Cada profissional deverá acessar este painel com seu próprio usuário na versão integrada.</p>
+<div class="toolbar"><label for="professionalName"><b>Profissional:</b></label><select id="professionalName" style="width:auto;min-width:250px"><option>Carla Luiza Bandeira — Médica</option><option>Carlos Eduardo Medeiros — Médico</option><option>Pollyana Sandrelle Ramos — Psicóloga</option><option>Amanda Campos — Fisioterapeuta</option><option>Susan Capelo — Enfermeira</option><option>Mayara de Alencar — Nutricionista</option></select><button class="secondary" id="soundBtn">Ativar som: desligado</button></div>
+<div class="grid"><div class="metric"><strong id="waitingCount">0</strong><span>AGUARDANDO CHAMADA</span></div><div class="metric"><strong id="calledCount">0</strong><span>CHAMADAS REALIZADAS</span></div></div>
+<div class="queue"><div class="queue-head"><span>IDENTIFICAÇÃO</span><span>CHEGADA</span><span>STATUS</span><span>AÇÃO</span></div><div id="queueList"><div class="empty">Nenhum paciente aguardando.</div></div></div>
+<div class="notice"><b>Privacidade e implantação:</b> esta demonstração mantém os dados apenas nesta página. Em produção, o CPF/matrícula deverá ser validado contra a agenda central, confirmando se o profissional selecionado corresponde ao agendamento. Cada profissional terá acesso somente à própria agenda, com autenticação individual e comunicação segura.</div></div></section>
+</main>
+<script>
+const demoPatients=[];let sound=false,called=0;
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()}));
+function mask(v){return v.length>4?'•••'+v.slice(-4):v}
+function beep(){if(!sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.22)}catch(e){}}
+$('checkin').addEventListener('submit',e=>{e.preventDefault();const raw=$('identifier').value.trim().replace(/\s/g,'');const professional=$('patientProfessional').value;if(raw.length<5){$('patientResult').innerHTML='<div class="error">Confira o CPF ou a matrícula informada.</div>';return}if(!professional){$('patientResult').innerHTML='<div class="error">Selecione o profissional do seu atendimento.</div>';return}
+const item={id:Date.now(),identifier:mask(raw),professional,time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),status:'Aguardando'};demoPatients.unshift(item);$('patientResult').innerHTML='<div class="success"><b>Solicitação de chegada registrada!</b><br>O profissional selecionado foi avisado. Aguarde a chamada.</div>';$('identifier').value='';$('patientProfessional').value='';render();});
+function render(){const p=$('professionalName').value,items=demoPatients.filter(x=>x.professional===p);$('waitingCount').textContent=items.filter(x=>x.status==='Aguardando').length;$('calledCount').textContent=items.filter(x=>x.status==='Chamado').length;const list=$('queueList');if(!items.length){list.innerHTML='<div class="empty">Nenhum paciente aguardando.</div>';return}list.innerHTML=items.map(x=>`<div class="patient-row"><div><strong>${x.identifier}</strong><small>Check-in confirmado</small></div><div>${x.time}</div><div><span class="pill">${x.status}</span></div><div>${x.status==='Aguardando'?`<button class="call" onclick="callPatient(${x.id})">Chamar</button>`:'—'}</div></div>`).join('')}
+function callPatient(id){const x=demoPatients.find(a=>a.id===id);if(x&&x.status==='Aguardando'){x.status='Chamado';called++;beep();render()}}
+$('professionalName').addEventListener('change',render);$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent='Ativar som: '+(sound?'ligado':'desligado');if(sound)beep()});
+render();
+</script></body></html>
